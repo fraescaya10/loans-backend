@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${DB_NAME:loans_db}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root123}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: false
+    locations: classpath:db/migration
+app:
+  jwt:
+    secret: ${JWT_SECRET:WnW+/JOeVcd5vaOE0Nsin9i5wKi0oYjyVYIpyspzyCc=}
+  cors:
+    allowed-origins:
+      - http://localhost:4200
